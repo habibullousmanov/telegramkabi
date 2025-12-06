@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+      <div class="app">
+    <aside class="sidebar">
+      <div class="brand">MiniChat</div>
+      <div class="status" id="status">Status: <span>Local</span></div>
+
+      <div class="login">
+        <form id="loginForm">
+          <input id="nameInput" placeholder="Ismingiz (masalan: Ali)" maxlength="24" />
+          <button type="submit">Kirish</button>
+        </form>
+
+        <div id="signed" class="signed hidden">
+          <div>Signed in as <strong id="meName"></strong></div>
+          <button id="signOut" class="link">Chiqish</button>
+        </div>
+      </div>
+
+      <div class="rooms">
+        <div class="room active"># umumiy</div>
+      </div>
+
+      <div class="foot">Bu demo. Backend uchun server qoʻshing.</div>
+    </aside>
+
+    <main class="chat">
+      <header class="chat-header">
+        <h2># umumiy</h2>
+        <div class="meta">Realtime: <span id="onlineMark">✔</span></div>
+      </header>
+
+      <div class="messages" id="messages"></div>
+
+      <form id="composer" class="composer">
+        <input id="msgInput" placeholder="Xabar yozing..." autocomplete="off" />
+        <button id="sendBtn" type="submit">Yubor</button>
+      </form>
+    </main>
+  </div>
+    <script src="./main.js"></script>
+</body>
+</html>

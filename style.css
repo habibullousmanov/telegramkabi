@@ -1,0 +1,399 @@
+/* Telegram-like improved styles.css
+   Replace your existing styles.css with this file.
+*/
+
+:root {
+  --tg-blue: #0088cc;
+  --tg-blue-700: #0077b3;
+  --bg: #e6f2fb; /* page background */
+  --chat-bg: #f7fbff; /* messages panel bg */
+  --surface: #ffffff; /* card surfaces */
+  --muted: #7b8c99;
+  --bubble-me: linear-gradient(180deg, #2ea0df, #0088cc);
+  --bubble-them: #ffffff;
+  --accent-shadow: rgba(3, 125, 189, 0.12);
+  --glass: rgba(255, 255, 255, 0.7);
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --max-width: 1100px;
+  --gap: 16px;
+  --font-sans: Inter, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: linear-gradient(180deg, var(--bg), #f2f9ff);
+  font-family: var(--font-sans);
+  color: #0f1c23;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+.app {
+  display: flex;
+  min-height: 100vh;
+  align-items: stretch;
+  justify-content: center;
+  padding: 32px;
+}
+
+/* center container */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  display: flex;
+  gap: var(--gap);
+  align-items: stretch;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 320px;
+  background: linear-gradient(180deg, #ffffff, #f7fbff);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 6px 20px rgba(6, 30, 45, 0.06);
+  border: 1px solid rgba(10, 46, 75, 0.04);
+  display: flex;
+  flex-direction: column;
+  min-height: 560px;
+}
+.brand {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--tg-blue-700);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand .logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--bubble-me);
+  box-shadow: 0 6px 18px var(--accent-shadow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+/* status */
+.status {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+  margin-bottom: 12px;
+}
+
+/* login */
+.login {
+  margin-top: 12px;
+}
+.login-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.login-form input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(11, 51, 90, 0.06);
+  background: linear-gradient(180deg, #fcfeff, #f6fbff);
+  font-size: 14px;
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.login-form button {
+  background: var(--tg-blue);
+  color: white;
+  border: none;
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 6px 14px rgba(3, 125, 189, 0.12);
+}
+
+/* signed view */
+.signed {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.signed strong {
+  color: #0b2b3b;
+}
+.link {
+  background: none;
+  border: none;
+  color: var(--tg-blue);
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* rooms list */
+.rooms {
+  margin-top: 18px;
+}
+.room {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.room:hover {
+  background: rgba(11, 51, 90, 0.03);
+}
+.room.active {
+  background: linear-gradient(90deg, #e6f6ff, #ffffff);
+  font-weight: 700;
+  border-left: 3px solid var(--tg-blue);
+}
+
+/* sidebar foot */
+.foot {
+  margin-top: auto;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Chat panel */
+.chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 560px;
+}
+.chat-card {
+  background: transparent; /* we use header + messages sections */
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  min-height: 560px;
+}
+
+/* header */
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  background: linear-gradient(90deg, #ffffff, #f8fdff);
+  border-radius: 14px 14px 0 0;
+  border: 1px solid rgba(10, 46, 75, 0.04);
+  box-shadow: 0 4px 10px rgba(6, 30, 45, 0.03);
+}
+.chat-header h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #082033;
+}
+.chat-header .meta {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* messages area */
+.messages {
+  flex: 1;
+  padding: 22px;
+  min-height: 400px;
+  height: 100%;
+  overflow: scroll;
+  
+  background: var(--chat-bg);
+  border-left: 1px solid rgba(10, 46, 75, 0.02);
+  border-right: 1px solid rgba(10, 46, 75, 0.02);
+  border-bottom: 1px solid rgba(10, 46, 75, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: 0 0 14px 14px;
+}
+
+/* message row */
+.msg {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  max-width: 100%;
+  width: 100%;
+}
+.msg .avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  flex: 0 0 40px;
+  background: linear-gradient(180deg, #dff5ff, #cfeefb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--tg-blue-700);
+}
+.msg .bubble {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bubble-them);
+  box-shadow: 0 6px 18px rgba(10, 40, 60, 0.03);
+  border: 1px solid rgba(10, 46, 75, 0.03);
+  max-width: 72%;
+  position: relative;
+  word-wrap: break-word;
+}
+.msg.me {
+  justify-content: flex-end;
+}
+.msg.me .bubble {
+  background: var(--bubble-me);
+  color: white;
+  border: none;
+  box-shadow: 0 8px 22px rgba(3, 125, 189, 0.16);
+  border-radius: 14px 14px 4px 14px;
+  max-width: 76%;
+}
+
+/* meta row inside bubble */
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.user {
+  font-weight: 700;
+  color: inherit;
+}
+.time {
+  opacity: 0.9;
+}
+
+/* text area */
+.text {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.35;
+  white-space: pre-wrap;
+}
+
+/* message tail: small triangle */
+.msg .bubble::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  bottom: -5px;
+  left: 18px;
+  background: var(--bubble-them);
+  border-left: 1px solid rgba(10, 46, 75, 0.03);
+  border-bottom: 1px solid rgba(10, 46, 75, 0.03);
+  box-shadow: 0 4px 12px rgba(6, 30, 45, 0.02);
+}
+.msg.me .bubble::after {
+  background: var(--bubble-me);
+  right: 18px;
+  left: auto;
+  border: none;
+  box-shadow: none;
+}
+
+/* composer */
+place composer fixed to bottom of chat-card .composer {
+  display: flex;
+  gap: 10px;
+  padding: 14px 18px;
+  background: linear-gradient(180deg, #ffffff, #f6fbff);
+  align-items: center;
+  border-radius: 0 0 14px 14px;
+  border-top: 1px solid rgba(10, 46, 75, 0.04);
+}
+.composer input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(11, 51, 90, 0.06);
+  outline: none;
+  font-size: 15px;
+  background: linear-gradient(180deg, #fbfeff, #ffffff);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.composer button {
+  background: var(--tg-blue);
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(3, 125, 189, 0.12);
+}
+.composer button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* smaller screens */
+@media (max-width: 960px) {
+  .app {
+    padding: 18px;
+  }
+  .container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sidebar {
+    width: 100%;
+    order: 1;
+  }
+  .chat {
+    order: 2;
+  }
+  .messages {
+    padding: 14px;
+  }
+}
+
+/* tiny polish: new message highlight */
+.msg.new .bubble {
+  animation: popIn 0.28s ease;
+}
+@keyframes popIn {
+  from {
+    transform: translateY(6px) scale(0.995);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* helper - empty state */
+.empty {
+  color: var(--muted);
+  text-align: center;
+  margin-top: 40px;
+}
